@@ -1,0 +1,39 @@
+# Byte-compiled / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & packaging
+.venv/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Testing, linting & type checking
+.pytest_cache/
+.coverage
+coverage.xml
+.mypy_cache/
+.ruff_cache/
+
+# Local HA test/dev scratch files & secrets
+.HA_VERSION
+.ha_run.lock
+.storage/
+.cloud/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+*.log
+*.log.*
+secrets.yaml
+*.env
+
+# Editor / OS junk
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

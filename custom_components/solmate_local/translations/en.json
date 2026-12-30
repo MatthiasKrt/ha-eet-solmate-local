@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect SolMate",
+        "description": "Connects directly on your local network, without the EET cloud.",
+        "data": {
+          "host": "IP address",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address of the SolMate, e.g. 192.168.1.50. .local names do not work in every installation."
+        }
+      },
+      "reconfigure": {
+        "title": "Change address",
+        "data": {
+          "host": "IP address",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP address of the SolMate, e.g. 192.168.1.50. .local names do not work in every installation."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach the SolMate. Check IP address and port.",
+      "invalid_response": "Unexpected response. Is this the SolMate API?",
+      "invalid_host": "Invalid address. Enter only the IP address or host name."
+    },
+    "abort": {
+      "already_configured": "This SolMate is already configured.",
+      "reconfigure_successful": "Address changed.",
+      "wrong_device": "A different SolMate responds at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Polling interval in seconds (5 to 300)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "PV power"
+      },
+      "pv_power_1": {
+        "name": "PV power input 1"
+      },
+      "pv_power_2": {
+        "name": "PV power input 2"
+      },
+      "inject_power": {
+        "name": "Injection power"
+      },
+      "battery_flow": {
+        "name": "Battery flow"
+      },
+      "battery_charge_power": {
+        "name": "Battery charge power"
+      },
+      "battery_discharge_power": {
+        "name": "Battery discharge power"
+      },
+      "ac_charging_power": {
+        "name": "Grid charging power"
+      },
+      "battery_soc": {
+        "name": "Battery level"
+      },
+      "temperature": {
+        "name": "Temperature"
+      },
+      "mode": {
+        "name": "Operating mode"
+      },
+      "mpp_current": {
+        "name": "MPP output current"
+      },
+      "pv_energy": {
+        "name": "PV energy"
+      },
+      "inject_energy": {
+        "name": "Injected energy"
+      },
+      "battery_charge_energy": {
+        "name": "Battery energy charged"
+      },
+      "battery_discharge_energy": {
+        "name": "Battery energy discharged"
+      },
+      "ac_charging_energy": {
+        "name": "Grid charging energy"
+      }
+    },
+    "binary_sensor": {
+      "data_valid": {
+        "name": "Data valid"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_loaded": {
+      "message": "This SolMate is not configured or not loaded."
+    },
+    "action_failed": {
+      "message": "The SolMate did not perform the action: {error}"
+    }
+  },
+  "services": {
+    "set_charging_wattage": {
+      "name": "Set grid charging",
+      "description": "Sets the power used to charge the battery from the grid.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "The SolMate to act on."
+        },
+        "wattage": {
+          "name": "Power",
+          "description": "Charging power in watts."
+        }
+      }
+    },
+    "clear_charging_wattage": {
+      "name": "Clear grid charging",
+      "description": "Removes the configured charging power.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "The SolMate to act on."
+        }
+      }
+    },
+    "set_charging_profile": {
+      "name": "Set charging profile",
+      "description": "Sets a schedule for charging from the grid.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "The SolMate to act on."
+        },
+        "profile": {
+          "name": "Profile",
+          "description": "List of hour, minute and wattage."
+        }
+      }
+    },
+    "clear_charging_profile": {
+      "name": "Clear charging profile",
+      "description": "Removes the schedule.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "The SolMate to act on."
+        }
+      }
+    }
+  }
+}

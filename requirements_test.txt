@@ -1,0 +1,6 @@
+# Das Testpaket bringt Home Assistant 2026.10.4 mit. Beim Aktualisieren die
+# Bluetooth-Versionen aus homeassistant/package_constraints.txt übernehmen.
+pytest-homeassistant-custom-component==0.13.375
+pytest-aiohttp
+habluetooth==7.1.2
+bluetooth-auto-recovery==1.6.4

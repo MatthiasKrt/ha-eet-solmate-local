@@ -1,0 +1,29 @@
+set_charging_wattage:
+  fields:
+    config_entry_id: &entry
+      required: true
+      selector:
+        config_entry:
+          integration: solmate_local
+    wattage:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 800
+          unit_of_measurement: W
+          mode: box
+clear_charging_wattage:
+  fields:
+    config_entry_id: *entry
+set_charging_profile:
+  fields:
+    config_entry_id: *entry
+    profile:
+      required: true
+      example: '[{"hour": 1, "minute": 0, "wattage": 100}, {"hour": 5, "minute": 0, "wattage": null}]'
+      selector:
+        object:
+clear_charging_profile:
+  fields:
+    config_entry_id: *entry

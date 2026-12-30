@@ -1,0 +1,165 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "SolMate verbinden",
+        "description": "Verbindet sich direkt im Heimnetz, ohne EET-Cloud.",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse des SolMate, z. B. 192.168.1.50. Namen mit .local funktionieren nicht in jeder Installation."
+        }
+      },
+      "reconfigure": {
+        "title": "Adresse ändern",
+        "data": {
+          "host": "IP-Adresse",
+          "port": "Port"
+        },
+        "data_description": {
+          "host": "IP-Adresse des SolMate, z. B. 192.168.1.50. Namen mit .local funktionieren nicht in jeder Installation."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "SolMate nicht erreichbar. Prüfe IP-Adresse und Port.",
+      "invalid_response": "Unerwartete Antwort. Läuft dort die SolMate-API?",
+      "invalid_host": "Ungültige Adresse. Bitte nur die IP-Adresse oder den Namen eingeben."
+    },
+    "abort": {
+      "already_configured": "Dieser SolMate ist bereits eingerichtet.",
+      "reconfigure_successful": "Adresse geändert.",
+      "wrong_device": "Unter dieser Adresse antwortet ein anderer SolMate."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall in Sekunden (5 bis 300)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "pv_power": {
+        "name": "PV-Leistung"
+      },
+      "pv_power_1": {
+        "name": "PV-Leistung Eingang 1"
+      },
+      "pv_power_2": {
+        "name": "PV-Leistung Eingang 2"
+      },
+      "inject_power": {
+        "name": "Einspeisung"
+      },
+      "battery_flow": {
+        "name": "Akkufluss"
+      },
+      "battery_charge_power": {
+        "name": "Akku-Ladeleistung"
+      },
+      "battery_discharge_power": {
+        "name": "Akku-Entladeleistung"
+      },
+      "ac_charging_power": {
+        "name": "Netzladeleistung"
+      },
+      "battery_soc": {
+        "name": "Akkustand"
+      },
+      "temperature": {
+        "name": "Temperatur"
+      },
+      "mode": {
+        "name": "Betriebsmodus"
+      },
+      "mpp_current": {
+        "name": "MPP-Ausgangsstrom"
+      },
+      "pv_energy": {
+        "name": "PV-Energie"
+      },
+      "inject_energy": {
+        "name": "Eingespeiste Energie"
+      },
+      "battery_charge_energy": {
+        "name": "Akku geladen"
+      },
+      "battery_discharge_energy": {
+        "name": "Akku entladen"
+      },
+      "ac_charging_energy": {
+        "name": "Netzladung Energie"
+      }
+    },
+    "binary_sensor": {
+      "data_valid": {
+        "name": "Daten gültig"
+      }
+    }
+  },
+  "exceptions": {
+    "entry_not_loaded": {
+      "message": "Dieser SolMate ist nicht eingerichtet oder nicht geladen."
+    },
+    "action_failed": {
+      "message": "Der SolMate hat die Aktion nicht ausgeführt: {error}"
+    }
+  },
+  "services": {
+    "set_charging_wattage": {
+      "name": "Netzladung einstellen",
+      "description": "Setzt die Leistung, mit der der Akku aus dem Netz lädt.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "Der SolMate, für den die Aktion gilt."
+        },
+        "wattage": {
+          "name": "Leistung",
+          "description": "Ladeleistung in Watt."
+        }
+      }
+    },
+    "clear_charging_wattage": {
+      "name": "Netzladung zurücksetzen",
+      "description": "Entfernt die eingestellte Ladeleistung.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "Der SolMate, für den die Aktion gilt."
+        }
+      }
+    },
+    "set_charging_profile": {
+      "name": "Ladeprofil einstellen",
+      "description": "Setzt einen Zeitplan für das Laden aus dem Netz.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "Der SolMate, für den die Aktion gilt."
+        },
+        "profile": {
+          "name": "Profil",
+          "description": "Liste aus Stunde, Minute und Leistung."
+        }
+      }
+    },
+    "clear_charging_profile": {
+      "name": "Ladeprofil löschen",
+      "description": "Entfernt den Zeitplan.",
+      "fields": {
+        "config_entry_id": {
+          "name": "SolMate",
+          "description": "Der SolMate, für den die Aktion gilt."
+        }
+      }
+    }
+  }
+}

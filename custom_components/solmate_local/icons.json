@@ -1,0 +1,43 @@
+{
+  "entity": {
+    "binary_sensor": {
+      "data_valid": {
+        "default": "mdi:check-decagram"
+      }
+    },
+    "sensor": {
+      "battery_flow": {
+        "default": "mdi:battery-sync"
+      },
+      "inject_power": {
+        "default": "mdi:transmission-tower-import"
+      },
+      "mode": {
+        "default": "mdi:cog"
+      },
+      "pv_power": {
+        "default": "mdi:solar-power"
+      },
+      "pv_power_1": {
+        "default": "mdi:solar-panel"
+      },
+      "pv_power_2": {
+        "default": "mdi:solar-panel"
+      }
+    }
+  },
+  "services": {
+    "clear_charging_profile": {
+      "service": "mdi:calendar-remove"
+    },
+    "clear_charging_wattage": {
+      "service": "mdi:battery-off"
+    },
+    "set_charging_profile": {
+      "service": "mdi:calendar-clock"
+    },
+    "set_charging_wattage": {
+      "service": "mdi:battery-charging"
+    }
+  }
+}
