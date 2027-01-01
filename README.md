@@ -1,39 +1,39 @@
-# EET SolMate (local) für Home Assistant
+# EET SolMate (local) for Home Assistant
 
-Liest einen EET SolMate direkt im Heimnetz über die REST-API aus, ohne EET-Cloud und ohne Passwort.
+Reads an EET SolMate directly on your home network via its REST API, without the EET cloud and without a password.
 
-## Installation über HACS
+## Installation via HACS
 
-1. HACS > Menü oben rechts > Benutzerdefinierte Repositories.
-2. `https://github.com/matthiaskrt/ha-eet-solmate-local` als Typ "Integration" hinzufügen.
-3. "EET SolMate (local)" herunterladen und Home Assistant neu starten.
-4. Einstellungen > Geräte & Dienste > Integration hinzufügen > "EET SolMate (local)".
+1. HACS > top-right menu > Custom repositories.
+2. Add `https://github.com/matthiaskrt/ha-eet-solmate-local` with type "Integration".
+3. Download "EET SolMate (local)" and restart Home Assistant.
+4. Settings > Devices & services > Add integration > "EET SolMate (local)".
 
-## Manuelle Installation
+## Manual installation
 
-1. Den Ordner `custom_components/solmate_local` nach `/config/custom_components/solmate_local` kopieren.
-2. Home Assistant neu starten.
-3. Einstellungen > Geräte & Dienste > Integration hinzufügen > "EET SolMate (local)".
-4. IP-Adresse des SolMate eingeben, Port 5825 lassen.
+1. Copy the folder `custom_components/solmate_local` to `/config/custom_components/solmate_local`.
+2. Restart Home Assistant.
+3. Settings > Devices & services > Add integration > "EET SolMate (local)".
+4. Enter the IP address of the SolMate and leave the port at 5825.
 
-Vergib im Router eine feste IP-Adresse. Namen mit `.local` funktionieren nicht in jeder Installation.
+Assign a fixed IP address in your router. `.local` names do not work in every installation.
 
-## Entitäten
+## Entities
 
-- Leistung: PV gesamt, PV-Eingang 1 und 2, Einspeisung, Akkufluss, Laden, Entladen, Netzladung
-- Akkustand, Temperatur, Betriebsmodus, Daten gültig
-- Energiezähler (kWh) für das Energie-Dashboard: PV, Einspeisung, Akku geladen, Akku entladen, Netzladung
+- Power: PV total, PV input 1 and 2, injection, battery flow, charging, discharging, grid charging
+- Battery level, temperature, operating mode, data valid
+- Energy counters (kWh) for the Energy dashboard: PV, injection, battery charged, battery discharged, grid charging
 
-Der Akkufluss ist beim Laden negativ und beim Entladen positiv.
-Die API liefert keine Zählerstände. Die Integration berechnet sie aus der Leistung, beginnend bei 0. Längere Ausfälle werden nicht mitgezählt.
-Der MPP-Ausgangsstrom ist vorhanden, aber zunächst deaktiviert.
+Battery flow is negative while charging and positive while discharging.
+The API does not provide energy counters. The integration calculates them from the power values, starting at 0. Longer outages are not counted.
+The MPP output current is available but disabled by default.
 
-## Aktionen
+## Actions
 
-`set_charging_wattage`, `clear_charging_wattage`, `set_charging_profile` und `clear_charging_profile` steuern das Laden aus dem Netz. Sie ändern Einstellungen am Gerät. Der zulässige Höchstwert ist nicht dokumentiert.
+`set_charging_wattage`, `clear_charging_wattage`, `set_charging_profile` and `clear_charging_profile` control charging from the grid. They change settings on the device. The maximum permitted value is not documented.
 
-Inoffizielles Projekt, nicht mit EET verbunden.
+Unofficial project, not affiliated with EET.
 
-## Lizenz
+## License
 
-MIT, siehe [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
